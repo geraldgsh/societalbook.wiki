@@ -52,7 +52,20 @@ create    app/models/micropost.rb
 invoke    test_unit
 create      test/models/micropost_test.rb
 create      test/fixtures/microposts.yml
+```
+```ruby
+#db/migrate/timestamp_create_microposts.rb
+class CreateMicroposts < ActiveRecord::Migration[6.0]
+  def change
+    create_table :microposts do |t|
+      t.text :content
 
+      t.timestamps
+    end
+  end
+end
+```
+```sh
 $ rails db:migrate
 == 20191205204514 AddNameToUsers: migrating ===================================
 -- add_column(:users, :name, :string)
@@ -116,6 +129,16 @@ $ rails db:migrate
 == 20191205235313 AddUserIdToMicroposts: migrated (0.0000s) ===================
 ```
 
+```ruby
+# db/migrate/timestamp_add_user_id_to_micropost.rb
+
+class AddUserIdToMicroposts < ActiveRecord::Migration[6.0]
+  def change
+    add_reference :microposts, :user, null: false, foreign_key: true
+  end
+end
+```
+
 5. Setup Micropost controller for model to interact with view
 
 ```ruby
@@ -171,6 +194,55 @@ $ rails generate model user
       create      test/fixtures/users.yml
 ```
 ```ruby
+# db/migrate/timestamp_devise_create_users.rb
+
+# frozen_string_literal: true
+
+class DeviseCreateUsers < ActiveRecord::Migration[6.0]
+  def change
+    create_table :users do |t|
+      ## Database authenticatable
+      t.string :email,              null: false, default: ""
+      t.string :encrypted_password, null: false, default: ""
+
+      ## Recoverable
+      t.string   :reset_password_token
+      t.datetime :reset_password_sent_at
+
+      ## Rememberable
+      t.datetime :remember_created_at
+
+      ## Trackable
+      # t.integer  :sign_in_count, default: 0, null: false
+      # t.datetime :current_sign_in_at
+      # t.datetime :last_sign_in_at
+      # t.inet     :current_sign_in_ip
+      # t.inet     :last_sign_in_ip
+
+      ## Confirmable
+      # t.string   :confirmation_token
+      # t.datetime :confirmed_at
+      # t.datetime :confirmation_sent_at
+      # t.string   :unconfirmed_email # Only if using reconfirmable
+
+      ## Lockable
+      # t.integer  :failed_attempts, default: 0, null: false # Only if lock strategy is :failed_attempts
+      # t.string   :unlock_token # Only if unlock strategy is :email or :both
+      # t.datetime :locked_at
+
+
+      t.timestamps null: false
+    end
+
+    add_index :users, :email,                unique: true
+    add_index :users, :reset_password_token, unique: true
+    # add_index :users, :confirmation_token,   unique: true
+    # add_index :users, :unlock_token,         unique: true
+  end
+end
+```
+
+```ruby
 # app/model/user.rb
 
 class User < ApplicationRecord
@@ -179,7 +251,6 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
   has_many :microposts
-  has_many :comments
   has_many :likes, dependent: :destroy
   validates :name, presence: true, length: { maximum: 50 }
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, uniqueness: true
