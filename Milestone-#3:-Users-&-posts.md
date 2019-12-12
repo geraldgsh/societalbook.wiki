@@ -1,17 +1,17 @@
-## Milestone 3: Users & posts
-
 Create models with associations and implement all requested features for users and posts. Add authentication with Devise as described in requirements.
 
 Remember about unit and integrations tests!
 
-## Gravatar
+## Gravatar Setup
 
 Gravatar stands for Globally Recognized Avatar. It is globally recognized because millions of people and websites use them. Most popular applications like WordPress have built-in support for Gravatar. When a user leaves a comment (with email) on a site that supports Gravatar, it pulls their Globally Recognized Avatar from Gravatar servers. Then that picture is shown next to the comment. This allows each commenter to have their identity through out the world wide web.
 
 [source](https://www.wpbeginner.com/beginners-guide/what-is-gravatar-and-why-you-should-start-using-it-right-away/)
 
+For the purpose of this project, Gravatar will be used for added aesthetics.
+
 ```ruby
-# app/helpers/users_hekp.rb
+# app/helpers/users_help.rb
 
 module UsersHelper
 
@@ -37,10 +37,12 @@ end
 .
 ```
 
-
-# Post functionality
+# Micropost functionality
 
 1. Generate a Post model via rails and make the corresponding migration as follows:
+
+# Generate micropost model & DB tables
+
 ```sh
 $ rails generate model micropost content:text
 Running via Spring preloader in process 3891
@@ -50,6 +52,7 @@ create    app/models/micropost.rb
 invoke    test_unit
 create      test/models/micropost_test.rb
 create      test/fixtures/microposts.yml
+
 $ rails db:migrate
 == 20191205204514 AddNameToUsers: migrating ===================================
 -- add_column(:users, :name, :string)
@@ -61,19 +64,22 @@ $ rails db:migrate
    -> 0.0585s
 == 20191205215847 CreateMicroposts: migrated (0.0585s) ========================
 ```
-2. After the post model is generated we need to map the routes for the post actions.
-```ruby
-#routes
-get "microposts", to: "microposts#index"
-get "microposts/new", to: "microposts#new", as: :new_microposts
-get "microposts/:id", to: "microposts#show"
-get "microposts/:id/edit", to: "microposts#edit"
 
-patch "microposts/:id",  to: "microposts#update", as: :micropost
-post "microposts", to: "microposts#create"
-delete "microposts/:id",  to: "microposts#destroy"
+2. After the post model is generated we need to map the routes for the post actions.
+
+```ruby
+# config/routes.rb
+
+Rails.application.routes.draw do
+.
+.
+  resources :microposts, only: %i[create destroy index show]
+.
+.
 ```
-3. A controllers is needed for the resources that we put in our routes.
+
+3. Microposts controllers is generated to interact between model and view
+
 ```sh
 $ rails generate controller microposts
 create  app/controllers/microposts_controller.rb
@@ -88,72 +94,9 @@ invoke  assets
 invoke    scss
 create      app/assets/stylesheets/microposts.scss
 ```
-4. Associate micropots to user via migration:
-```sh
-$ rails g migration add_user_id_to_microposts user:references
-invoke  active_record
-create    db/migrate/20191205235313_add_user_id_to_microposts.rb
-$ rails db:migrate
-== 20191205235313 AddUserIdToMicroposts: migrating ============================
-== 20191205235313 AddUserIdToMicroposts: migrated (0.0000s) ===================
-```
 
-## Unit and integrations tests
-```ruby
-# app/models/user.rb
+4. Generate a DB table to Associate microposts to user via migration:
 
-views
-
-# Post functionality
-1. Generate a Post model via rails and make the corresponding migration as follows:
-```sh
-$ rails generate model micropost content:text
-Running via Spring preloader in process 3891
-invoke  active_record
-create    db/migrate/20191205215847_create_microposts.rb
-create    app/models/micropost.rb
-invoke    test_unit
-create      test/models/micropost_test.rb
-create      test/fixtures/microposts.yml
-$ rails db:migrate
-== 20191205204514 AddNameToUsers: migrating ===================================
--- add_column(:users, :name, :string)
-   -> 0.0016s
-== 20191205204514 AddNameToUsers: migrated (0.0016s) ==========================
-
-== 20191205215847 CreateMicroposts: migrating =================================
--- create_table(:microposts)
-   -> 0.0585s
-== 20191205215847 CreateMicroposts: migrated (0.0585s) ========================
-```
-2. After the post model is generated we need to map the routes for the post actions.
-```ruby
-#routes
-get "microposts", to: "microposts#index"
-get "microposts/new", to: "microposts#new", as: :new_microposts
-get "microposts/:id", to: "microposts#show"
-get "microposts/:id/edit", to: "microposts#edit"
-
-patch "microposts/:id",  to: "microposts#update", as: :micropost
-post "microposts", to: "microposts#create"
-delete "microposts/:id",  to: "microposts#destroy"
-```
-3. A controllers is needed for the resources that we put in our routes.
-```sh
-$ rails generate controller microposts
-create  app/controllers/microposts_controller.rb
-invoke  erb
-create    app/views/microposts
-invoke  test_unit
-create    test/controllers/microposts_controller_test.rb
-invoke  helper
-create    app/helpers/microposts_helper.rb
-invoke    test_unit
-invoke  assets
-invoke    scss
-create      app/assets/stylesheets/microposts.scss
-```
-4. Associate microposts to user via migration:
 ```sh
 $ rails g migration add_user_id_to_microposts user:references
 invoke  active_record
