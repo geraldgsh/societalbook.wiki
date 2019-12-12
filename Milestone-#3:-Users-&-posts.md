@@ -1,3 +1,5 @@
+## Milestone 3: Users & posts
+
 Create models with associations and implement all requested features for users and posts. Add authentication with Devise as described in requirements.
 
 Remember about unit and integrations tests!
@@ -284,6 +286,70 @@ class UsersController < ApplicationController
   def edit
   end
 end
+
+# app/controllers/users/registrations_controller.rb
+
+class Users::RegistrationsController < Devise::RegistrationsController
+  before_action :configure_sign_up_params, only: [:create]
+  before_action :configure_account_update_params, only: [:update]
+
+  # GET /resource/sign_up
+  def new
+    super
+  end
+
+  # POST /resource
+  def create
+    super
+  end
+
+  # GET /resource/edit
+  def edit
+    super
+  end
+
+  # PUT /resource
+  def update
+    super
+  end
+
+  # DELETE /resource
+  def destroy
+    super
+  end
+
+  # GET /resource/cancel
+  # Forces the session data which is usually expired after sign
+  # in to be expired now. This is useful if the user wants to
+  # cancel oauth signing in/up in the middle of the process,
+  # removing all OAuth session data.
+  def cancel
+    super
+  end
+
+  # protected
+
+  # If you have extra params to permit, append them to the sanitizer.
+  def configure_sign_up_params
+    devise_parameter_sanitizer.permit(:sign_up, keys: %i[name email password password_confirmation])
+  end
+
+  # If you have extra params to permit, append them to the sanitizer.
+  def configure_account_update_params
+    devise_parameter_sanitizer.permit(:account_update,
+                                      keys: %i[name email password password_confirmation current_password])
+  end
+
+  # The path used after sign up.
+  # def after_sign_up_path_for(resource)
+  #   super(resource)
+  # end
+
+  # The path used after sign up for inactive accounts.
+  # def after_inactive_sign_up_path_for(resource)
+  #   super(resource)
+  # end
+end
 ```
 
 # Rspec test Setup
@@ -321,9 +387,8 @@ $ rails generate rspec:model user
       create  spec/models/user_spec.rb
 ```
 
-```ruby
 # spec/models/user_spec.rb
-
+```ruby
 require 'rails_helper'
 
 RSpec.describe User, type: :model do
@@ -470,3 +535,119 @@ $ bundle exec rspec spec/models
 Finished in 0.58586 seconds (files took 0.76588 seconds to load)
 10 examples, 0 failures
 ``` 
+
+# Milestone 4: Comments & likes
+
+Create models with associations and implement all requested features for comments and likes.
+
+Remember about unit and integrations tests!
+
+1. Generate & setup comment model & DB
+```sh 
+$ rails generate model comment
+      invoke  active_record
+      create    db/migrate/20191212163355_create_comments.rb
+      create    app/models/comment.rb
+      invoke    test_unit
+      create      test/models/comment_test.rb
+      create      test/fixtures/comments.yml
+```
+
+```ruby
+# app/model/comment.rb
+
+class Comment < ApplicationRecord
+  belongs_to :user
+  belongs_to :micropost
+  validates :replay, presence: true, length: { maximum: 255 }
+end
+```
+
+```ruby 
+# db/migrate/timestamp_create_comments.rb
+
+class CreateComments < ActiveRecord::Migration[6.0]
+  def change
+    create_table :comments do |t|
+      t.integer :user_id
+      t.integer :micropost_id
+      t.text :replay
+
+      t.timestamps
+    end
+  end
+end
+```
+
+```ruby
+# app/models/comment.rb
+
+class Comment < ApplicationRecord
+  belongs_to :user
+  belongs_to :micropost
+  validates :replay, presence: true, length: { maximum: 255 }
+end
+```
+
+** Run rails db:migrate command
+
+2. Generate & setup comment controller
+
+```sh
+$ rails generate controller comments
+      create  app/controllers/comments_controller.rb
+      invoke  erb
+      create    app/views/comments
+      invoke  test_unit
+      create    test/controllers/comments_controller_test.rb
+      invoke  helper
+      create    app/helpers/comments_helper.rb
+      invoke    test_unit
+      invoke  assets
+      invoke    scss
+      create      app/assets/stylesheets/comments.scss
+```
+```ruby
+# app/controllers/comments_controller.rb
+
+class CommentsController < ApplicationController
+  before_action :set_post, only: %i[edit update destroy]
+  before_action :authenticate_user!
+
+  def create
+    #current_user
+    #current micropost
+    #create comment for that
+    #save it
+    @post = Micropost.find(params[:comment][:micropost_id])
+    @comments = @post.comments
+    @comment = @post.comments.build(comment_params)
+    if @comment.save
+      redirect_back(fallback_location: microposts_path)
+    else
+      flash[:alert] = "Check the comment form"
+			redirect_to root_path
+    end
+  end
+
+  def destroy
+  end
+
+  def edit
+  end
+
+  def update
+  end
+
+  private
+    def comment_params
+      params.require(:comment).permit(:user_id, :micropost_id, :replay)
+    end
+
+    def set_post
+      @comment = Comment.find(params[:id])
+    end
+
+end
+
+```
