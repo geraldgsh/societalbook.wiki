@@ -1,0 +1,340 @@
+## Milestone 3: Users & posts
+
+## Gravatar
+```ruby
+# app/helpers/users_hekp.rb
+
+module UsersHelper
+
+  # Returns the Gravatar for the given user.
+  def gravatar_for(user, size: 80)
+    gravatar_id = Digest::MD5::hexdigest(user.email.downcase)
+    gravatar_url = "https://secure.gravatar.com/avatar/#{gravatar_id}?s=#{size}"
+    image_tag(gravatar_url, alt: user.name, class: "gravatar")
+  end
+end
+```
+
+```erb
+# app/views/microposts/_feed.html.erb
+.
+.
+  <figure class="media-left">
+    <p class="image is-64x64">
+      <%= link_to gravatar_for(current_user, size: 50)%>
+    </p>
+  </figure>
+.
+.
+```
+
+
+# Post functionality
+
+1. Generate a Post model via rails and make the corresponding migration as follows:
+```sh
+$ rails generate model micropost content:text
+Running via Spring preloader in process 3891
+invoke  active_record
+create    db/migrate/20191205215847_create_microposts.rb
+create    app/models/micropost.rb
+invoke    test_unit
+create      test/models/micropost_test.rb
+create      test/fixtures/microposts.yml
+$ rails db:migrate
+== 20191205204514 AddNameToUsers: migrating ===================================
+-- add_column(:users, :name, :string)
+   -> 0.0016s
+== 20191205204514 AddNameToUsers: migrated (0.0016s) ==========================
+
+== 20191205215847 CreateMicroposts: migrating =================================
+-- create_table(:microposts)
+   -> 0.0585s
+== 20191205215847 CreateMicroposts: migrated (0.0585s) ========================
+```
+2. After the post model is generated we need to map the routes for the post actions.
+```ruby
+#routes
+get "microposts", to: "microposts#index"
+get "microposts/new", to: "microposts#new", as: :new_microposts
+get "microposts/:id", to: "microposts#show"
+get "microposts/:id/edit", to: "microposts#edit"
+
+patch "microposts/:id",  to: "microposts#update", as: :micropost
+post "microposts", to: "microposts#create"
+delete "microposts/:id",  to: "microposts#destroy"
+```
+3. A controllers is needed for the resources that we put in our routes.
+```sh
+$ rails generate controller microposts
+create  app/controllers/microposts_controller.rb
+invoke  erb
+create    app/views/microposts
+invoke  test_unit
+create    test/controllers/microposts_controller_test.rb
+invoke  helper
+create    app/helpers/microposts_helper.rb
+invoke    test_unit
+invoke  assets
+invoke    scss
+create      app/assets/stylesheets/microposts.scss
+```
+4. Associate micropots to user via migration:
+```sh
+$ rails g migration add_user_id_to_microposts user:references
+invoke  active_record
+create    db/migrate/20191205235313_add_user_id_to_microposts.rb
+$ rails db:migrate
+== 20191205235313 AddUserIdToMicroposts: migrating ============================
+== 20191205235313 AddUserIdToMicroposts: migrated (0.0000s) ===================
+```
+
+## Unit and integrations tests
+```ruby
+# app/models/user.rb
+
+views
+
+# Post functionality
+1. Generate a Post model via rails and make the corresponding migration as follows:
+```sh
+$ rails generate model micropost content:text
+Running via Spring preloader in process 3891
+invoke  active_record
+create    db/migrate/20191205215847_create_microposts.rb
+create    app/models/micropost.rb
+invoke    test_unit
+create      test/models/micropost_test.rb
+create      test/fixtures/microposts.yml
+$ rails db:migrate
+== 20191205204514 AddNameToUsers: migrating ===================================
+-- add_column(:users, :name, :string)
+   -> 0.0016s
+== 20191205204514 AddNameToUsers: migrated (0.0016s) ==========================
+
+== 20191205215847 CreateMicroposts: migrating =================================
+-- create_table(:microposts)
+   -> 0.0585s
+== 20191205215847 CreateMicroposts: migrated (0.0585s) ========================
+```
+2. After the post model is generated we need to map the routes for the post actions.
+```ruby
+#routes
+get "microposts", to: "microposts#index"
+get "microposts/new", to: "microposts#new", as: :new_microposts
+get "microposts/:id", to: "microposts#show"
+get "microposts/:id/edit", to: "microposts#edit"
+
+patch "microposts/:id",  to: "microposts#update", as: :micropost
+post "microposts", to: "microposts#create"
+delete "microposts/:id",  to: "microposts#destroy"
+```
+3. A controllers is needed for the resources that we put in our routes.
+```sh
+$ rails generate controller microposts
+create  app/controllers/microposts_controller.rb
+invoke  erb
+create    app/views/microposts
+invoke  test_unit
+create    test/controllers/microposts_controller_test.rb
+invoke  helper
+create    app/helpers/microposts_helper.rb
+invoke    test_unit
+invoke  assets
+invoke    scss
+create      app/assets/stylesheets/microposts.scss
+```
+4. Associate microposts to user via migration:
+```sh
+$ rails g migration add_user_id_to_microposts user:references
+invoke  active_record
+create    db/migrate/20191205235313_add_user_id_to_microposts.rb
+$ rails db:migrate
+== 20191205235313 AddUserIdToMicroposts: migrating ============================
+== 20191205235313 AddUserIdToMicroposts: migrated (0.0000s) ===================
+```
+
+# Rspec test Setup
+
+Ensure rspec-rails present in both the :development and :test groups of your app’s Gemfile:
+```sh
+# Run against the latest stable release
+group :development, :test do
+  gem 'rspec-rails', '~> 4.0'
+end
+
+```
+
+Then, in your project directory:
+```sh
+# Download and install
+$ bundle update
+$ bundle install
+$ bundle update rspec-rails
+
+# Generate boilerplate configuration files
+# (check the comments in each generated file for more information)
+$ rails generate rspec:install
+      create  .rspec
+      create  spec
+      create  spec/spec_helper.rb
+      create  spec/rails_helper.rb
+```
+
+Create boilerplate specs with rails generate after coding is complete
+```sh
+# RSpec also provides its own spec file generators
+$ rails generate rspec:model user
+      create  spec/models/user_spec.rb
+```
+
+# spec/models/user_spec.rb
+```ruby
+require 'rails_helper'
+
+RSpec.describe User, type: :model do
+  before :each do
+    User.create(name: 'test', email: 'test@test.com', password: "foobar", password_confirmation: "foobar")
+  end
+
+  describe '#name' do
+    before :each do
+      User.create(name: 'test', email: 'test@test.com', password: "foobar", password_confirmation: "foobar")
+    end
+    it 'doesnt take user without the name' do
+      user = User.new
+      user.name = nil
+      user.valid?
+      expect(user.errors[:name]).to include("can't be blank")
+
+      user.name = 'test'
+      user.valid?
+      expect(user.errors[:name]).to_not include("can't be blank")
+    end
+  end
+
+  describe '#email' do
+    it 'validates for presence of email adress' do
+      user = User.new
+      user.name = 'test3334'
+      user.email = ''
+      user.valid?
+      expect(user.errors[:email]).to include("can't be blank")
+
+      user.email = 'test3334@gmail.com'
+      user.valid?
+      expect(user.errors[:email]).to_not include("can't be blank")
+    end
+
+    it 'validates for format of email adress' do
+      user = User.new
+      user.name = 'test9999'
+      user.email = 'testtest..com'
+      user.valid?
+      expect(user.errors[:email]).to include('is invalid')
+
+      user.email = 'test9999@gmail.com'
+      user.valid?
+      expect(user.errors[:email]).to_not include('is invalid')
+    end
+
+  it 'validates email uniquness' do
+      user = User.new
+      user.name = 'test'
+      user.email = 'test@test.com'
+      user.password = 'foobar'
+      user.valid?
+      expect(user.errors[:email]).to include('has already been taken')
+
+      user.name = 'test33'
+      user.email = 'testgen@test.com'
+      user.password = '123456'
+      expect(user.valid?).to eql(true)
+    end
+  end
+
+  describe '#password' do
+    it 'validates the presence of password' do
+      user = User.new
+      user.name = 'test12'
+      user.email = 'test12@test.com'
+      user.password = ''
+      user.valid?
+      expect(user.errors[:password]).to include("can't be blank")
+
+      user.password = '123456'
+      expect(user.valid?).to eql(true)
+    end
+
+    it 'validates the password confirmation' do
+      user = User.new
+      user.name = 'test13'
+      user.email = 'test13@test.com'
+      user.password = '1234567'
+      user.password_confirmation = '123456'
+      user.valid?
+      expect(user.errors[:password_confirmation]).to include("doesn't match Password")
+
+      user.password = '123456'
+      expect(user.valid?).to eql(true)
+    end
+
+    it 'validates the password length' do
+      user = User.new
+      user.name = 'test12'
+      user.email = 'test12@test.com'
+      user.password = ''
+      user.valid?
+      expect(user.errors[:password]).to include("is too short (minimum is 6 characters)")
+
+      user.password = '123456'
+      expect(user.valid?).to eql(true)
+    end
+  end
+end
+
+```
+
+
+```sh
+$ bundle exec rspec spec/models
+```
+# Micropost rpesc test
+1. This test should be in a file called micropost_spec.tb inside the spec/modles folder as shows bellow:
+```ruby
+require 'rails_helper'
+
+RSpec.describe Micropost, type: :model do
+  before :each do
+    @user = User.create(name: 'test', email: 'test@test.com', password: 'foobar')
+  end
+  describe 'content' do
+    it 'should not be empty' do
+      @micropost = @user.microposts.build(content: '')
+      expect(@micropost.valid?).to eql(false)
+      expect(@micropost.errors.messages[:content]).to include("can't be blank")
+    end
+    it 'should not be longer than 255' do
+      @micropost = @user.microposts.build(content: 'A' * 256)
+      expect(@micropost.valid?).to eql(false)
+      expect(@micropost.errors.messages[:content]).to include('is too long (maximum is 255 characters)')
+    end
+    it 'should have an author' do
+      @micropost = Micropost.new(content: 'A' * 10)
+      expect(@micropost.valid?).to eql(false)
+      expect(@micropost.errors.messages[:user]).to include('must exist')
+    end
+  end
+end
+```
+Then we need to execute the test
+```sh
+$ bundle exec rspec spec/models
+..........
+
+Finished in 0.58586 seconds (files took 0.76588 seconds to load)
+10 examples, 0 failures
+```
+
+reference for like/unlike: https://medium.com/full-taxx/how-to-add-likes-to-posts-in-rails-e81430101bc2
+** Note: For "<% link_to : "", ---_path %>" copy path from Rails Routes command. 
