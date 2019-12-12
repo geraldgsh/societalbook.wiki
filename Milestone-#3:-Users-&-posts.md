@@ -387,8 +387,9 @@ $ rails generate rspec:model user
       create  spec/models/user_spec.rb
 ```
 
-# spec/models/user_spec.rb
 ```ruby
+# spec/models/user_spec.rb
+
 require 'rails_helper'
 
 RSpec.describe User, type: :model do
@@ -535,119 +536,3 @@ $ bundle exec rspec spec/models
 Finished in 0.58586 seconds (files took 0.76588 seconds to load)
 10 examples, 0 failures
 ``` 
-
-# Milestone 4: Comments & likes
-
-Create models with associations and implement all requested features for comments and likes.
-
-Remember about unit and integrations tests!
-
-1. Generate & setup comment model & DB
-```sh 
-$ rails generate model comment
-      invoke  active_record
-      create    db/migrate/20191212163355_create_comments.rb
-      create    app/models/comment.rb
-      invoke    test_unit
-      create      test/models/comment_test.rb
-      create      test/fixtures/comments.yml
-```
-
-```ruby
-# app/model/comment.rb
-
-class Comment < ApplicationRecord
-  belongs_to :user
-  belongs_to :micropost
-  validates :replay, presence: true, length: { maximum: 255 }
-end
-```
-
-```ruby 
-# db/migrate/timestamp_create_comments.rb
-
-class CreateComments < ActiveRecord::Migration[6.0]
-  def change
-    create_table :comments do |t|
-      t.integer :user_id
-      t.integer :micropost_id
-      t.text :replay
-
-      t.timestamps
-    end
-  end
-end
-```
-
-```ruby
-# app/models/comment.rb
-
-class Comment < ApplicationRecord
-  belongs_to :user
-  belongs_to :micropost
-  validates :replay, presence: true, length: { maximum: 255 }
-end
-```
-
-** Run rails db:migrate command
-
-2. Generate & setup comment controller
-
-```sh
-$ rails generate controller comments
-      create  app/controllers/comments_controller.rb
-      invoke  erb
-      create    app/views/comments
-      invoke  test_unit
-      create    test/controllers/comments_controller_test.rb
-      invoke  helper
-      create    app/helpers/comments_helper.rb
-      invoke    test_unit
-      invoke  assets
-      invoke    scss
-      create      app/assets/stylesheets/comments.scss
-```
-```ruby
-# app/controllers/comments_controller.rb
-
-class CommentsController < ApplicationController
-  before_action :set_post, only: %i[edit update destroy]
-  before_action :authenticate_user!
-
-  def create
-    #current_user
-    #current micropost
-    #create comment for that
-    #save it
-    @post = Micropost.find(params[:comment][:micropost_id])
-    @comments = @post.comments
-    @comment = @post.comments.build(comment_params)
-    if @comment.save
-      redirect_back(fallback_location: microposts_path)
-    else
-      flash[:alert] = "Check the comment form"
-			redirect_to root_path
-    end
-  end
-
-  def destroy
-  end
-
-  def edit
-  end
-
-  def update
-  end
-
-  private
-    def comment_params
-      params.require(:comment).permit(:user_id, :micropost_id, :replay)
-    end
-
-    def set_post
-      @comment = Comment.find(params[:id])
-    end
-
-end
-
-```
