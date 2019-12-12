@@ -96,6 +96,7 @@ end
 # config/routes.rb
 
 Rails.application.routes.draw do
+  devise_for :users, controllers: { registrations: 'users/registrations' }
 .
 .
   resources :microposts, only: %i[create destroy index show]
