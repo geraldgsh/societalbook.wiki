@@ -314,6 +314,7 @@ $ rails generate rspec:install
 ```
 
 Create boilerplate specs with rails generate after coding is complete
+
 ```sh
 # RSpec also provides its own spec file generators
 $ rails generate rspec:model user
@@ -427,11 +428,12 @@ end
 
 ```
 
-
 ```sh
 $ bundle exec rspec spec/models
 ```
-# Micropost rpesc test
+
+# Micropost rspec test
+
 1. This test should be in a file called micropost_spec.tb inside the spec/modles folder as shows bellow:
 ```ruby
 require 'rails_helper'
