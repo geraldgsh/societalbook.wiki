@@ -1,6 +1,15 @@
 ## Milestone 3: Users & posts
 
+Create models with associations and implement all requested features for users and posts. Add authentication with Devise as described in requirements.
+
+Remember about unit and integrations tests!
+
 ## Gravatar
+
+Gravatar stands for Globally Recognized Avatar. It is globally recognized because millions of people and websites use them. Most popular applications like WordPress have built-in support for Gravatar. When a user leaves a comment (with email) on a site that supports Gravatar, it pulls their Globally Recognized Avatar from Gravatar servers. Then that picture is shown next to the comment. This allows each commenter to have their identity through out the world wide web.
+
+[source](https://www.wpbeginner.com/beginners-guide/what-is-gravatar-and-why-you-should-start-using-it-right-away/)
+
 ```ruby
 # app/helpers/users_hekp.rb
 
