@@ -41,7 +41,7 @@ end
 
 1. Generate a Post model via rails and make the corresponding migration as follows:
 
-# Generate micropost model & DB tables
+## Generate/Setup micropost model & DB tables
 
 ```sh
 $ rails generate model micropost content:text
@@ -63,6 +63,16 @@ $ rails db:migrate
 -- create_table(:microposts)
    -> 0.0585s
 == 20191205215847 CreateMicroposts: migrated (0.0585s) ========================
+```
+```ruby
+# app/models/micropost.rb
+
+class Micropost < ApplicationRecord
+  belongs_to :user
+  has_many :comments, dependent: :destroy
+  has_many :likes, dependent: :destroy
+  validates :content, length: { maximum: 255 }, presence: true
+end
 ```
 
 2. After the post model is generated we need to map the routes for the post actions.
@@ -104,6 +114,105 @@ create    db/migrate/20191205235313_add_user_id_to_microposts.rb
 $ rails db:migrate
 == 20191205235313 AddUserIdToMicroposts: migrating ============================
 == 20191205235313 AddUserIdToMicroposts: migrated (0.0000s) ===================
+```
+
+5. Setup Micropost controller for model to interact with view
+
+```ruby
+class MicropostsController < ApplicationController
+  before_action :find_post, except: [:new, :create, :index]
+  before_action :authenticate_user!, only: [:new, :create, :edit, :update, :destroy]
+
+  def index
+    @posts = Micropost.all
+    @post = Micropost.new
+  end
+
+  def show
+  end
+
+  def edit
+  end
+
+  def update
+    @post.update(content: params[:post][:content])
+    redirect_to @post
+  end
+
+  def new
+    @post = current_user.posts.build
+  end
+
+  def create
+    puts "#$$$$$$$$$$$$$$ #{current_user}"
+    @post = current_user.microposts.create(content: params[:micropost][:content])
+    redirect_to microposts_url
+  end
+
+  def destroy
+    @post.destroy
+    redirect_to root_path
+  end
+
+  def find_post
+    @post = Micropost.find(params[:id])
+  end
+end
+```
+
+5. Generate & setup User model
+```sh
+$ rails generate model user
+      invoke  active_record
+      create    db/migrate/20191212161226_create_users.rb
+      create    app/models/user.rb
+      invoke    test_unit
+      create      test/models/user_test.rb
+      create      test/fixtures/users.yml
+```
+```ruby
+# app/model/user.rb
+
+class User < ApplicationRecord
+  # Include default devise modules. Others available are:
+  # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
+  devise :database_authenticatable, :registerable,
+         :recoverable, :rememberable, :validatable
+  has_many :microposts
+  has_many :comments
+  has_many :likes, dependent: :destroy
+  validates :name, presence: true, length: { maximum: 50 }
+  validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, uniqueness: true
+  validates :password, presence: true, length: { minimum: 6 }, allow_nil: true
+end
+```
+
+
+6. Generate & setup users controller
+```sh
+$ rails generate controller users
+      create  app/controllers/users_controller.rb
+      invoke  erb
+      create    app/views/users
+      invoke  test_unit
+      create    test/controllers/users_controller_test.rb
+      invoke  helper
+      create    app/helpers/users_helper.rb
+      invoke    test_unit
+      invoke  assets
+      invoke    scss
+      create      app/assets/stylesheets/users.scss`
+```
+```ruby
+# app/controller/users_controller.rb
+
+class UsersController < ApplicationController
+  def show
+  end
+
+  def edit
+  end
+end
 ```
 
 # Rspec test Setup
@@ -286,7 +395,4 @@ $ bundle exec rspec spec/models
 
 Finished in 0.58586 seconds (files took 0.76588 seconds to load)
 10 examples, 0 failures
-```
-
-reference for like/unlike: https://medium.com/full-taxx/how-to-add-likes-to-posts-in-rails-e81430101bc2
-** Note: For "<% link_to : "", ---_path %>" copy path from Rails Routes command. 
+``` 
