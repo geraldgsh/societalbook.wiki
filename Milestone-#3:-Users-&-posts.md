@@ -321,8 +321,9 @@ $ rails generate rspec:model user
       create  spec/models/user_spec.rb
 ```
 
-# spec/models/user_spec.rb
 ```ruby
+# spec/models/user_spec.rb
+
 require 'rails_helper'
 
 RSpec.describe User, type: :model do
