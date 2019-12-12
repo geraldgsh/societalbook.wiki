@@ -1,5 +1,10 @@
 1. Use Postgresql for your database from the beginning (not sqlite3), that way your deployment to Heroku will go much more smoothly. See the [Heroku Docs](https://devcenter.heroku.com/articles/getting-started-with-rails4) for setup info.
 ## Create postgres DB
+
+** Requirement: Part of Odin project requirement is to host the application on Heroku. And since Heroku only uses postgresql on its hosting infrastructure, Societal App will use PSQL on local development environment. Hence, we need to fulfill 2 requirements (illustrated below);
+* Tweak DB configuration file (database.yml) to connect to a local postgresql db server.
+* Setup postgresql db server connection from Societal app.      
+
 ```sh
 # config/database.yml
 
@@ -34,10 +39,12 @@ production:
   username: societalbook
   password: societalbook
   host: 127.0.0.1
-
+```
+# Option #1 setup up DB environment using Docker container
+```
 $ docker run -d --name societalbook -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -d -p 5432:5432 postgres
 
-# Create DB (optional)
+# Manually create DB (optional)
 $ docker exec -ti f5d710e43239 bash
 $ su postgres
 psql (12.1 (Debian 12.1-1.pgdg100+1))
@@ -47,7 +54,7 @@ postgres=# CREATE DATABASE societalbook_development
 postgres=# CREATE DATABASE societalbook_test
 postgres=# CREATE DATABASE societalbook_production
 ```
-## Rails with postgresql in Ubutu
+# Option #2: Setup postgresql on Ubuntu
 ```sh
 sudo -u postgres createuser -s railsdevuser
 sudo -u postgres psql
@@ -55,9 +62,16 @@ postgres=# \password railsdevuser
 Enter new password:
 Enter it again:
 \q
+```
 
-#Telling rails to used postgresql
+# The following steps illustrates the setup of the rails App
+
+Generate new rails app to utilize postgresql
+
+```sh
 $ rails new societalbook -T -d postgresql
+
+# Add Devise gem file to handle sign ups, sign in, etc.
 
 # ./gemfile
 .
@@ -65,6 +79,7 @@ gem 'devise'
 .
 .
 
+# Install node.js
 
 $ curl -sL https://deb.nodesource.com/setup_10.x 9 | sudo -E bash -
 
@@ -89,7 +104,9 @@ Using concurrent-ruby 1.1.5
 ```
 
 2. Users must sign in to see anything except the sign in page.
-# Intalling devise via rails
+
+# Install and setup devise via rails
+
 ```sh
 $ rails generate devise:install
       create  config/initializers/devise.rb
@@ -120,14 +137,17 @@ $ rails g devise:views
 $ rails generate migration add_name_to_users name:string
       invoke  active_record
       create    db/migrate/20160130022556_add_name_to_users.rb
+```
 
-## Create the databases via rails
+## Create the databases via rails with the following command if you did not manually generate DB on Docker.
+
 ```sh
 $ rails db:create
 Created database 'societalbook_development'
 Created database 'societalbook_test'
 ```
 
+```sh
 $ rails db:migrate
 == 20191204202822 DeviseCreateUsers: migrating ================================
 -- create_table(:users)
@@ -150,7 +170,6 @@ Rails.application.routes.draw do
 ```
 
 ```sh
-
 $ rails generate devise:controllers users
 
       create  app/controllers/users/confirmations_controller.rb
@@ -162,7 +181,7 @@ $ rails generate devise:controllers users
 ```
 
 ```ruby
-# app/controller/users/registractiosn_controller.rb
+# app/controller/users/registration_controller.rb
 
 class Users::RegistrationsController < Devise::RegistrationsController
   before_action :configure_sign_up_params, only: [:create]
@@ -213,6 +232,8 @@ config.action_mailer.default_url_options = { :host => 'localhost:3000' }
 ```
 
 ```erb
+# Front end setup for users
+
 # app/views/devise/registration/new.html.erb
 
 <h2>Sign up</h2>
