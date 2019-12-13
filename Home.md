@@ -1,3 +1,10 @@
 Welcome to the societalbook wiki!
 
 An [Odin Project](https://www.theodinproject.com/courses/ruby-on-rails/lessons/final-project)/Microverse Facebook Clone project.
+
+References;
+[plataformatec/devise](https://github.com/plataformatec/devise)
+
+[Like Unlike](https://medium.com/full-taxx/how-to-add-likes-to-posts-in-rails-e81430101bc2)
+
+[Friendship V1](https://smartfunnycool.com/friendships-in-activerecord/)
