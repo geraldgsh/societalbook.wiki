@@ -13,3 +13,5 @@ References;
 [cloudinary](https://devcenter.heroku.com/articles/cloudinary)
 
 [Cloudinary Rails Setup](https://medium.com/binar-academy/carrierwave-and-cloudinary-for-uploading-images-in-rails-api-ecfee7c5b973)
+
+[Learn Enough](https://www.learnenough.com/ruby-on-rails-4th-edition-tutorial/beginning)
