@@ -4,6 +4,8 @@ An [Odin Project](https://www.theodinproject.com/courses/ruby-on-rails/lessons/f
 
 References;
 
+[Bulma Documentation](https://bulma.io/documentation)
+
 [plataformatec/devise](https://github.com/plataformatec/devise)
 
 [Like Unlike](https://medium.com/full-taxx/how-to-add-likes-to-posts-in-rails-e81430101bc2)
