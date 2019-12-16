@@ -41,6 +41,12 @@ production:
   host: 127.0.0.1
 ```
 # Option #1 setup up DB environment using Docker container
+
+Requisite;
+
+* Docker setup on [windows](https://docs.docker.com/docker-for-windows/install/),
+* [Mac](https://docs.docker.com/docker-for-mac/install/)
+* or [Ubuntu](https://docs.docker.com/install/linux/docker-ce/ubuntu/) 
 ```
 $ docker run -d --name societalbook -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -d -p 5432:5432 postgres
 
