@@ -42,11 +42,13 @@ production:
 ```
 # Option #1 setup up DB environment using Docker container
 
-Requisite;
+Prerequisite;
 
 * Docker setup on [windows](https://docs.docker.com/docker-for-windows/install/),
 * [Mac](https://docs.docker.com/docker-for-mac/install/)
-* or [Ubuntu](https://docs.docker.com/install/linux/docker-ce/ubuntu/) 
+* or [Ubuntu](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
+
+Build a new container of PSQL with the following command. It includes container name. For access the command includes username, password as default port number well.
 ```
 $ docker run -d --name societalbook -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -d -p 5432:5432 postgres
 
@@ -59,6 +61,20 @@ Type "help" for help.
 postgres=# CREATE DATABASE societalbook_development
 postgres=# CREATE DATABASE societalbook_test
 postgres=# CREATE DATABASE societalbook_production
+```
+# Additional useful docker commands
+## List containers with commands below;
+```sh
+$ docker container ls -a
+
+# Start certain container
+$ docker start <container ID>
+
+# Stop specific container
+$ docker stop <container>
+
+# Remote inactive containers
+$ docker container prune -a
 ```
 # Option #2: Setup postgresql on Ubuntu
 ```sh
@@ -111,7 +127,7 @@ Using concurrent-ruby 1.1.5
 
 2. Users must sign in to see anything except the sign in page.
 
-# Install and setup devise via rails
+# Install and setup devise on rails
 
 ```sh
 $ rails generate devise:install
@@ -152,7 +168,7 @@ $ rails db:create
 Created database 'societalbook_development'
 Created database 'societalbook_test'
 ```
-
+Migrate the database for rails to utilize DB resources.
 ```sh
 $ rails db:migrate
 == 20191204202822 DeviseCreateUsers: migrating ================================
@@ -174,10 +190,9 @@ Rails.application.routes.draw do
 .
 .
 ```
-
+Generate devise controller
 ```sh
 $ rails generate devise:controllers users
-
       create  app/controllers/users/confirmations_controller.rb
       create  app/controllers/users/passwords_controller.rb
       create  app/controllers/users/registrations_controller.rb
