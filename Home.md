@@ -17,3 +17,5 @@ References;
 [Cloudinary Rails Setup](https://medium.com/binar-academy/carrierwave-and-cloudinary-for-uploading-images-in-rails-api-ecfee7c5b973)
 
 [Learn Enough](https://www.learnenough.com/ruby-on-rails-4th-edition-tutorial/beginning)
+
+[Guide to mutual friendship](https://medium.com/@miss.leslie.hsu/001-mutual-friendships-on-your-app-in-4-easy-steps-55cb27622585)
