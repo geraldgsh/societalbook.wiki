@@ -4,7 +4,7 @@ IMPORTANT NOTE: In the next milestone, you will make friendships associations mo
 
 Remember about unit and integrations tests!
 
-1. Generate & setup friendship model & DB
+# 1. Generate & setup friendship model & DB
 
 ```sh
 $ rails g model friendship user:references friend:references status:boolean  
@@ -53,7 +53,7 @@ $ rails db:migrate
 == 20191212201303 CreateFriendships: migrated (0.6584s) =======================
 ```
 
-2. Setup friendship in user model & DB
+# 2. Setup friendship in user model & DB
 
 ```ruby
 # app/models/user.rb
@@ -93,7 +93,7 @@ class User < ApplicationRecord
 end
 ```
 
-3. Generate and setup friendships controller
+# 3. Generate and setup friendships controller
 ```sh
 rails generate controller friendships
       create  app/controllers/friendships_controller.rb
@@ -114,7 +114,7 @@ rails generate controller friendships
 # app/controller/friendships_controller.rb
 ````
 
-4. Create friendship between users via rails console
+# 4. Create friendship between users via rails console
 ```sh
 2.6.5 :002 > u1 = User.find(1)
   User Load (1.5ms)  SELECT "users".* FROM "users" WHERE "users"."id" = $1 LIMIT $2  [["id", 1], ["LIMIT", 1]]
@@ -187,7 +187,7 @@ u2.confirm_friend(u1)
 
 ```
 
-5. Micropost Image Upload
+# 5. Micropost Image Upload
 
 To handle an uploaded image and associate it with the Micropost model, we’ll use the CarrierWave image uploader. To get started, we need to include the carrierwave and mini_magick gems in the Gemfile.
 
@@ -340,7 +340,7 @@ Include a little JavaScript (or, more specifically, jQuery) to issue an alert if
 </script>
 ```
 
-# Image resizing
+### Image resizing
 
 It’s also a good idea to resize the images before displaying them.
 
@@ -359,7 +359,7 @@ class PictureUploader < CarrierWave::Uploader::Base
 .
 ```
 
-6. Views setup
+# 6. Views setup
 
 Setup below is to reflect functionality (1 - 6) above
 
