@@ -361,7 +361,7 @@ class PictureUploader < CarrierWave::Uploader::Base
 
 # 6. Views setup
 
-Setup below is to reflect functionality (1 - 6) above
+Setup below is to reflect functionality (1 - 5) above
 
 ```erb
 # app/views/microposts/_feed.html.erb
