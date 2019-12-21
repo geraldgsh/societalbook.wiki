@@ -358,3 +358,341 @@ class PictureUploader < CarrierWave::Uploader::Base
 .
 .
 ```
+
+6. Views setup
+
+Setup below is to reflect functionality (1 - 6) above
+
+```erb
+# app/views/microposts/_feed.html.erb
+
+<% @posts.each do |p| %>
+<article class="media">
+  <figure class="media-left">
+    <p class="image is-64x64">
+      <%= link_to gravatar_for(current_user, size: 50)%>
+    </p>
+  </figure>
+  <div class="media-content">
+    <div class="content">
+      <p>
+        <strong><%= p.user.name %></strong>
+        <br>
+        <%= p.content %>
+        <br>
+        <%= image_tag p.picture.url if p.picture? %>
+      </p>
+    </div>
+    <nav class="level is-mobile">
+      <div class="level-left">
+        <a class="level-item">
+          <span class="icon is-small"><%=fa_icon "reply-all"%></span>
+        </a>
+        <a class="level-item">
+          <span class="icon is-small"><%=fa_icon "retweet"%></span>
+        </a>
+        <a class="level-item">
+          <span class="icon is-small">
+          <% pre_like = p.likes.find { |like| like.user_id == current_user.id} %>
+          <% if pre_like %>
+            <%= link_to fa_icon("thumbs-down"), micropost_like_path(p.id, pre_like), method: :delete %>
+          <% else %>
+            <%= link_to fa_icon("thumbs-up"), micropost_likes_path(micropost_id: p.id), method: :post %>
+          <% end %>              
+          </span>
+          <p><%= p.likes.count %> <%= (p.likes.count) == 1 ? 'Like' : 'Likes'%></p>
+        </a>
+      </div>
+      <div class="media-right">
+      <% if p.user.id == current_user.id %>
+        <%= link_to fa_icon("trash"), p, method: :delete %>
+      <% else %>
+        <%= link_to fa_icon(" ") %>
+      <% end %>
+      </div>
+    </nav>
+
+    <% @comments.each do |c| %>
+    <% if p.id == c.micropost_id %>      
+      <article class="media">
+        <figure class="media-left">
+          <p class="image is-64x64">
+            <%= link_to gravatar_for(current_user, size: 50)%>
+          </p>
+        </figure>
+        <div class="media-content">
+          <div class="content">
+            <p>
+              <strong><%= c.user.name %></strong>
+              <br>
+              <%= c.replay %>
+            </p>
+          </div>
+          <nav class="level is-mobile">
+            <div class="level-left">
+              <a class="level-item">
+                <span class="icon is-small"><%=fa_icon "reply-all"%></span>
+              </a>
+              <a class="level-item">
+                <span class="icon is-small"><%=fa_icon "retweet"%></span>
+              </a>
+              <a class="level-item">
+                <span class="icon is-small"><%=fa_icon "thumbs-down"%></span>
+              </a>
+            </div>
+          </nav>
+        </div>
+        <% if c.user.id == current_user.id %>
+          <%= link_to fa_icon("trash"), c, method: :delete %>
+        <% else %>
+          <%= link_to fa_icon(" ") %>
+        <% end %>
+      </article>
+    <%end%>
+    <%end%>
+    <%= form_with(model: @comment, local: true) do |c| %>
+
+      <div class="field">
+        <%= c.hidden_field :user_id, value:current_user.id%>
+        <%= c.hidden_field :micropost_id, value:p.id%>
+        <%= c.label :replay, "What is your comment ?", class: "label" %>
+        <%= c.text_area :replay, class: "textarea", rows: "2", placeholder: 'Add a comment...' %>
+      </div>
+
+      <div>
+        <%= c.submit "Save", class: "button is-dark is-fullwidth" %>
+      </div>
+    <% end %>
+  </div>
+</article>
+<%end%>
+```
+
+```erb
+# app/views/microposts/_form
+
+<%= form_with(model: @post, local: true) do |form| %>
+
+	<div class="field">
+		<%= form.label :content, "What's on your mind ?", class: "label" %>
+		<%= form.text_area :content, class: "textarea", placeholder: 'Add a micropost...' %>
+	</div>
+
+	<div>
+		<%= form.submit "Submit", class: "button is-dark is-fullwidth" %>
+	</div>
+	<br>
+	<span class="picture">
+    <%= form.file_field :picture, accept: 'image/jpeg,image/gif,image/png' %>
+  </span>
+	
+<% end %>
+
+<script type="text/javascript">
+  $('#micropost_picture').bind('change', function() {
+    var size_in_megabytes = this.files[0].size/1024/1024;
+    if (size_in_megabytes > 5) {
+      alert('Maximum file size is 5MB. Please choose a smaller file.');
+    }
+  });
+</script>
+```
+
+```erb
+# app/views/partials/_nav.html.erb
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a class="navbar-item" href="#">
+      <p>SocietalBook</p>
+    </a>
+
+    <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+
+  <div id="navbarBasicExample" class="navbar-menu">
+    <div class="navbar-start">
+
+      <%= link_to 'Home', root_path, class: "navbar-item"%>
+
+      <%= link_to 'Micropost', microposts_path, class: "navbar-item"%>
+      <% if user_signed_in? %>
+        <%= link_to 'Friends List', users_friends_path(current_user), class: "navbar-item"%>
+      <%end%>
+
+      <%= link_to 'Users',users_path, class: "navbar-item"%>
+
+      <% if user_signed_in? %>
+        <a class="navbar-item" href="<%=user_friend_requests_path%>">
+          <p>Notifications</p>
+          &nbsp;<span class="tag is-danger is-rounded"> <%=current_user.friend_requests.count%></span>
+        </a>
+      <%end%>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More
+        </a>
+
+        <div class="navbar-dropdown">
+          <a class="navbar-item">
+            Friends List
+          </a>
+          <a class="navbar-item">
+            Option 2
+          </a>
+          <a class="navbar-item">
+            Option 3
+          </a>
+          <hr class="navbar-divider">
+          <a class="navbar-item">
+            Need help?
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="navbar-end">
+      <div class="navbar-item">
+        <div class="buttons">
+          <% if user_signed_in? %>
+        			<%= link_to 'Sign out', destroy_user_session_path, class: "button is-primary", method: :delete %>
+          <% else %>
+              <strong>
+                <%= link_to 'Sign up', new_user_registration_path, class: "button is-primary" %>
+              </strong>
+              <strong>
+                <%= link_to 'Sign in', new_user_session_path, class: "button is-light" %>
+              </strong>
+        	<% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+```
+
+```erb
+# app/views/users/friend_requests.html.erb
+
+<div class="columns is-multiline is-mobile">
+  <% current_user.friend_requests.each do |user| %>
+   <div class="row column is-one-third">
+    <div class="card has-background-light">
+
+      <div class="card-content">
+        <div class="media">
+          <div class="media-left">
+            <%= gravatar_for user %>
+          </div>
+          <div class="media-content">
+            <p class="title is-4"><%= user.name %></p>
+            <p class="subtitle is-6"><%= user.email %></p>
+          </div>
+        </div>friend.id, current_user.id
+
+        <div class="contfreshent">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          Phasellus nec iaculis mauris. <a>@bulmaio</a>.
+          <a href="#">#css</a> <a href="#">#responsive</a>
+          <br>
+          <time datetime="2016-1-1">11:09 PM - 1 Jan 2016</time>
+        </div>
+      </div>
+      <footer>
+        <%= link_to "Accept Request", accept_friend_request_path(user.id, current_user.id), method: :put, class:"button  is-link is-fullwidth" %>
+        <%= link_to "Cancel request", delete_friend_request_path(user.id, current_user.id), method: :delete, class:"button  is-danger is-link is-fullwidth" %>
+      </footer>
+    </div>
+    </div>
+    <% end%>
+</div>
+```
+
+```erb
+# app/views/users/friends.html.erb
+
+<div class="columns is-multiline is-mobile">
+  <% @friends.each  do |friend| %>
+   <div class="row column is-one-third">
+    <div class="card has-background-light">
+
+      <div class="card-content">
+        <div class="media">
+          <div class="media-left">
+            <%= gravatar_for friend %>
+          </div>
+          <div class="media-content">
+            <p class="title is-4"><%= friend.name %></p>
+            <p class="subtitle is-6"><%= friend.email %></p>
+          </div>
+        </div>
+
+        <div class="contfreshent">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          Phasellus nec iaculis mauris. <a>@bulmaio</a>.
+          <a href="#">#css</a> <a href="#">#responsive</a>
+          <br>
+          <time datetime="2016-1-1">11:09 PM - 1 Jan 2016</time>
+        </div>
+      </div>
+      <footer>
+         <%= link_to "Unfriend :(", delete_friend_request_path(friend.id, current_user.id), method: :delete, class:"button  is-danger is-link is-fullwidth" %>
+      </footer>
+    </div>
+    </div>
+    <% end%>
+</div>
+```
+
+```erb
+
+# app/views/users/index.html.erb
+
+<div class="columns is-multiline is-mobile">
+  <% @users.each do |user| %>
+  <% if user == current_user %>
+  <% else %>
+  <div class="row column is-one-third">
+    <div class="card has-background-light">
+
+      <div class="card-content">
+        <div class="media">
+          <div class="media-left">
+            <%= gravatar_for user %>
+          </div>
+          <div class="media-content">
+            <p class="title is-4"><%= user.name %></p>
+            <p class="subtitle is-6"><%= user.email %></p>
+          </div>
+        </div>
+
+        <div class="content">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+          Phasellus nec iaculis mauris. <a>@bulmaio</a>.
+          <a href="#">#css</a> <a href="#">#responsive</a>
+          <br>
+          <time datetime="2016-1-1">11:09 PM - 1 Jan 2016</time>
+        </div>
+      </div>
+      <footer>
+
+        <% if current_user.pending_friends.any? {|f| f == user }%>
+        <div class="notification is-warning">
+          <p>Pending Request!</p>
+        </div>
+          <%= link_to "Cancel request", delete_friend_request_path(current_user.id, user.id), method: :delete, class:"button  is-danger is-link is-fullwidth" %>
+        <% else %>
+          <%= link_to "Add friend", friend_request_path(user.id), method: :post, class:"button  is-link is-fullwidth" %>
+        <% end %>
+      </footer>
+    </div>
+    </div>
+    <% end %>
+    <% end %>
+</div>
+```
