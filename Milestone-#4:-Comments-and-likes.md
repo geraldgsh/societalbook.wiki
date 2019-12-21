@@ -2,7 +2,7 @@ Create models with associations and implement all requested features for comment
 
 Remember about unit and integrations tests!
 
-1. Generate & setup comment model & DB
+# 1. Generate & setup comment model & DB
 ```sh 
 $ rails generate model comment
       invoke  active_record
@@ -51,7 +51,7 @@ end
 
 ** Run rails db:migrate command
 
-2. Generate & setup comments controller
+# 2. Generate & setup comments controller
 
 ```sh
 $ rails generate controller comments
@@ -114,7 +114,7 @@ end
 
 ** Run rails db:migrate command
 
-3. Generate & setup like model & DB
+# 3. Generate & setup like model & DB
 ```sh
 $ rails generate model like
       invoke  active_record
@@ -151,7 +151,7 @@ class CreateLikes < ActiveRecord::Migration[6.0]
 end
 ```
 
-4. Generate & setup likes controller
+# 4. Generate & setup likes controller
 
 ```sh
 $ rails generate controller likes
@@ -208,7 +208,7 @@ class LikesController < ApplicationController
 end
 ```
 
-5. Setup views for comments & likes
+# 5. Setup views for comments & likes
 
 * add font awesome
 ```erb
