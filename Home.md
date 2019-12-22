@@ -21,3 +21,5 @@ References;
 [Guide to mutual friendship](https://medium.com/@miss.leslie.hsu/001-mutual-friendships-on-your-app-in-4-easy-steps-55cb27622585)
 
 [Prevent self friendship](https://stackoverflow.com/questions/3169664/validating-a-self-referential-association-doesnt-link-back-to-the-original-inst)
+
+[Validates Uniqueness](https://fool-dev.com/validates-uniqueness-of-has_many-relationship-in-ruby-on-rails/)
