@@ -23,3 +23,5 @@ References;
 [Prevent self friendship](https://stackoverflow.com/questions/3169664/validating-a-self-referential-association-doesnt-link-back-to-the-original-inst)
 
 [Validates Uniqueness](https://fool-dev.com/validates-uniqueness-of-has_many-relationship-in-ruby-on-rails/)
+
+[Primary Keys](https://blog.toshima.ru/2019/09/06/rails-create-composite-primary-key.html)
