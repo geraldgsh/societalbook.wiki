@@ -25,3 +25,7 @@ References;
 [Validates Uniqueness](https://fool-dev.com/validates-uniqueness-of-has_many-relationship-in-ruby-on-rails/)
 
 [Primary Keys](https://blog.toshima.ru/2019/09/06/rails-create-composite-primary-key.html)
+
+[FB AUTH #1](https://www.crondose.com/2016/12/guide-integrating-omniauth-rails-5-facebook-login-feature/)
+
+[FB AUTH #2](https://hackernoon.com/how-to-integrate-devise-and-omniauth-facebook-authentication-to-your-rails-app-tyiv3xpi)
