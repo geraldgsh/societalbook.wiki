@@ -1,0 +1,1 @@
+Add an option to sign-in with a real Facebook account as described in requirements.
