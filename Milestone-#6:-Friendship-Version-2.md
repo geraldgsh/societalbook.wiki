@@ -52,7 +52,7 @@ Again using rails console, run the following commands to display users have two 
  => true
 ```
 
-** NOTE: Remember to "reload!" in rails console whenever friendship was create and after confirmation
+** NOTE: Remember to "reload!" in rails console whenever friendship was created and after confirmation.
 
 # 2. Modify user.rb model for further friendship refinement.
 
