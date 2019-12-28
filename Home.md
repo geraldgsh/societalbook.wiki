@@ -29,3 +29,7 @@ References;
 [FB AUTH #1](https://www.crondose.com/2016/12/guide-integrating-omniauth-rails-5-facebook-login-feature/)
 
 [FB AUTH #2](https://hackernoon.com/how-to-integrate-devise-and-omniauth-facebook-authentication-to-your-rails-app-tyiv3xpi)
+
+[Bulma Pagination #`](http://blog.blackninjadojo.com/ruby/rails/2019/01/31/pagination-in-ruby-on-rails-with-the-pagy-gem.html)
+
+[Bulma Pagination #2](https://gorails.com/episodes/pagination-with-pagy-gem)
