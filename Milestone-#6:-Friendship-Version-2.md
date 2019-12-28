@@ -119,3 +119,44 @@ class User < ApplicationRecord
 end
 ```
 
+3. Friendship validations
+
+3.1 Method to avoid friendship oneself
+
+```ruby
+# app/models/friendship.rb
+
+class Friendship < ApplicationRecord
+.
+.
+  validate :disallow_self_friendship
+.
+.
+  def disallow_self_friendship
+    if user_id == friend_id
+      errors.add(:friend_id, "Can't friend yourself")
+    end
+  end
+.
+.
+```
+
+# 3.2 Method to stop duplicating frienships
+
+```ruby
+# app/models/friendship.rb
+
+class Friendship < ApplicationRecord
+.
+.
+  validate :duplicate_check
+.
+.
+  def duplicate_check
+    errors.add(:user_id, 'Already friends!') if Friendship.where(
+          user_id: friend_id, friend_id: user_id).exists? &&
+          Friendship.where(user_id: user_id, friend_id: friend_id).exists?
+  end
+.
+.
+```
