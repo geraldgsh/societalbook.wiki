@@ -119,7 +119,7 @@ class User < ApplicationRecord
 end
 ```
 
-3. Friendship validations
+# 3. Friendship validations
 
 3.1 Method to avoid friendship oneself
 
