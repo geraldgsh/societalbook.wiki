@@ -121,7 +121,7 @@ end
 
 # 3. Friendship validations
 
-3.1 Method to avoid friendship oneself
+3.1 Method to avoid friending oneself
 
 ```ruby
 # app/models/friendship.rb
@@ -141,7 +141,7 @@ class Friendship < ApplicationRecord
 .
 ```
 
-3.2 Method to stop duplicating frienships
+3.2 Method to stop duplicating friendships
 
 ```ruby
 # app/models/friendship.rb
