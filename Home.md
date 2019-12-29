@@ -33,3 +33,7 @@ References;
 [Bulma Pagination #1](http://blog.blackninjadojo.com/ruby/rails/2019/01/31/pagination-in-ruby-on-rails-with-the-pagy-gem.html)
 
 [Bulma Pagination #2](https://gorails.com/episodes/pagination-with-pagy-gem)
+
+[Bulma Pagination #3](https://github.com/ddnexus/pagy/blob/master/docs/how-to.md)
+
+[All users excepts friends](https://stackoverflow.com/questions/26452245/how-can-i-display-all-users-except-current-user-and-current-users-friends-in-ru)
