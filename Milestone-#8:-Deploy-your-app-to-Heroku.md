@@ -71,7 +71,7 @@ Cloudinary.config do |config|
 end
 ```
 
-Assume you've created image upload feature by following steps in [learn enough tutorial](https://www.learnenough.com/ruby-on-rails-4th-edition-tutorial/user_microposts#sec-micropost_images), setup uploader for cloudinary as below;
+Assuming you've created image upload feature by following steps in [learn enough tutorial](https://www.learnenough.com/ruby-on-rails-4th-edition-tutorial/user_microposts#sec-micropost_images), setup uploader for cloudinary as below;
 
 ```ruby
 # app/uploader/picture.rb
