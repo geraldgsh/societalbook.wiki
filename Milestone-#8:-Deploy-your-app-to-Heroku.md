@@ -189,7 +189,36 @@ b. Micropost content
 c. Friendships
 - Batman friended 49 users.
 
-# 3. Pagination with pagy bulma
+Seed your local DB by first resetting it;
+
+```sh
+$ rails db:reset
+```
+
+Then seed it with;
+
+```sh
+rails db:seed
+```
+
+** Note: If logs are showing validation error because duplicates, it meant "rails db:reset" have done the job of purging, rebuilding and seeding the database.
+
+Seed your remote heroku DB by first resetting it;
+
+```sh
+heroku pg:reset
+```
+Migrate it;
+```sh
+$ heroku run rails db:migrate
+```
+
+Seed it;
+```sh
+$ heroku run rails db:seed
+```
+
+# 3. Pagination with Pagy Bulma
 
 Since Societalbook have been seeded with too many content for one page to hold, pagination is required. For this we use pagy. Setup up are as follows;
 
@@ -308,3 +337,24 @@ To check environment variables while in heroku rails console
 ENV.keys
 ENV.size
 ```
+
+Check ps. You’ll see that the web process uses your new command specifying Puma as the web server.
+```sh
+$ heroku ps
+```
+
+Check heroku logs with the following command;
+```sh
+$ heroku logs
+````
+
+You can also get the full stream of logs by running the logs command with the --tail flag option like this:
+```sh
+$ heroku logs --tail
+````
+
+To restart dyno;
+```sh
+heroku restart
+```
+
