@@ -17,7 +17,7 @@ Run "run bundle install" to install nearly inserted gems
 
 Login herokuapp page and click on the app as illustrated below;
 
-
+![Addon](https://github.com/geraldgsh/societalbook/blob/development/doc/addon.jpg?raw=true)
 
 Create cloudinary.yml on your ‘config’ folder
 
