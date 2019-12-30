@@ -137,7 +137,7 @@ For image display, implement the following erb tag on frontend view;
 <% end %>
 ```
 
-2. To fully show off Societalbook, content is required. Hence, for convenience, a DB seed was created;
+# 2. To fully show off Societalbook, content is required. Hence, for convenience, a DB seed was created;
 
 ```ruby
 # db/seeds.db
