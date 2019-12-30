@@ -29,7 +29,7 @@ You'll be redirected to Cloudinary admin page. Copy credentials (i.e cloud name,
 
 ![](https://github.com/geraldgsh/societalbook/blob/development/doc/CL_admin.jpg?raw=true)
 
-To ensure API keys and secrete are not exposed openly when code base is publicly hosted on github, we store them on Heroku's config variables. First, navigate to settings and click on config vars and input credentials (CL_ID, CL_key, Cloudinary_URL) as illustrated below;
+To ensure API keys and secrete are not exposed openly while codebase is publicly hosted on github, we store them on Heroku's config variables. First, navigate to settings and click on config vars and input credentials (CL_ID, CL_key, Cloudinary_URL) as illustrated below;
 
 ![](https://github.com/geraldgsh/societalbook/blob/development/doc/CL_credentials.jpg?raw=true)
 
@@ -136,3 +136,51 @@ For image display, implement the following erb tag on frontend view;
 .
 <% end %>
 ```
+
+2. To fully show off Societalbook, content is required. Hence, for convenience, a DB seed was created;
+
+```ruby
+# db/seeds.db
+
+User.create!(name:  "Batman",
+  email: "batman@email.com",
+  password:              "password",
+  password_confirmation: "password")
+
+User.create!(name:  "Robin",
+  email: "robin@email.com",
+  password:              "password",
+  password_confirmation: "password")
+
+159.times do |n|
+name  = Faker::Name.name
+email = "friend-#{n+1}@email.com"
+password = "password"
+User.create!(name:  name,
+    email: email,
+    password:              password,
+    password_confirmation: password)
+end
+
+users = User.order(:created_at).take(6)
+50.times do
+content = Faker::Lorem.sentence(word_count: 15)
+users.each { |user| user.microposts.create!(content: content) }
+end
+
+# Following relationships
+users = User.all
+user  = users.first
+person = users[2..50]
+friends = users[3..40]
+person.each { |friendme| Friendship.create(user_id: user.id, friend_id: friendme.id, status: false) }
+person.each { |friendme| friendme.confirm_friend(user) }
+person.each { |friendme| Friendship.create(user_id: friendme.id, friend_id: user.id, status: true) }
+```
+
+Seed populate 3 type of content;
+
+a. Users
+b. Micropost content
+c. Friendships
+
