@@ -181,6 +181,13 @@ person.each { |friendme| Friendship.create(user_id: friendme.id, friend_id: user
 Seed populate 3 type of content;
 
 a. Users
+ - 161 users were created.
+
 b. Micropost content
+ -  Generated 50 micrposts by first 6 users
+
 c. Friendships
+- Batman friended 49 users.
+
+# 3. Pagination with pagy bulma
 
