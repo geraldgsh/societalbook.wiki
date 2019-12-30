@@ -19,6 +19,20 @@ Login herokuapp page and click on the app as illustrated below;
 
 ![Addon](https://github.com/geraldgsh/societalbook/blob/development/doc/addon.jpg?raw=true)
 
+Navigate to "Resources".
+
+Find & select Heroku Postgres in search box as illustrated below;
+
+![](https://github.com/geraldgsh/societalbook/blob/development/doc/cloudinary.jpg?raw=true)
+
+You'll be redirected to Cloudinary admin page. Copy credentials (i.e cloud name, API key, API secret, Environment Variable).
+
+![](https://github.com/geraldgsh/societalbook/blob/development/doc/CL_admin.jpg?raw=true)
+
+To ensure API keys and secrete are not exposed openly when code base is publicly hosted on github, we store them on Heroku's config variables. First, navigate to settings and click on config vars and input credentials (CL_ID, CL_key, Cloudinary_URL) as illustrated below;
+
+![](https://github.com/geraldgsh/societalbook/blob/development/doc/CL_credentials.jpg?raw=true)
+
 Create cloudinary.yml on your ‘config’ folder
 
 ```ruby
