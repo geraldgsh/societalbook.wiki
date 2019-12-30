@@ -191,3 +191,88 @@ c. Friendships
 
 # 3. Pagination with pagy bulma
 
+Since Societalbook have been seeded with too many content for one page to hold, pagination is required. For this we use pagy. Setup up are as follows;
+
+Add the pagy gem to your Gemfile
+
+```sh
+gem 'pagy'
+```
+
+Add the pagy.rb configuration file to your app:
+
+```ruby 
+# config/initializer/pagy.rb
+
+require 'pagy/extras/bulma'
+require 'pagy/extras/array'
+
+```
+
+Include the backend in ApplicationController in Rails:
+
+```ruby
+# app/controllers/ApplicationController.rb
+
+class ApplicationController < ActionController::Base
+  include Pagy::Backend
+end
+```
+
+Include the frontend in some helper in ApplicationHelper:
+
+```ruby
+# app/helper/ApplicationHelper.rb
+
+module ApplicationHelper
+  include Pagy::Frontend
+end
+```
+
+Use the pagy method for array and non array in some action within controllers as illustrated below;
+
+```ruby
+# app/controllers/user_controllers.rb
+
+class UsersController < ApplicationController
+  def show
+    @user = User.find(params[:user_id])
+    @pagy, @friends = pagy(@user.friends, items: 3) 
+  end
+
+  def index
+    @users = User.all
+    @pagy, @nofriends = pagy(User.all_except(current_user), page: params[:page], items: 9)
+  end
+.
+.
+  def friends
+    @user = User.find(params[:user_id])
+    @pagy_a, @friends = pagy_array(@user.friends, items: 9)
+  end
+end
+```
+
+For the views nest the following for non-array object where erb tag ends;
+
+```erb
+At the bottom of 
+# app/views/users/users.html.erb
+
+<%= pagy_bulma_nav(@pagy).html_safe %>
+``` 
+
+```erb
+# app/views/micrpost/friends.html.erb
+
+<%= pagy_bulma_nav(@pagy).html_safe %>
+```
+
+For the views nest the following for array object where erb tag ends;
+```erb
+At the bottom of 
+# app/views/users/friends.html.erb
+
+<%= pagy_bulma_nav(@pagy_a).html_safe %>
+``` 
+
