@@ -125,7 +125,7 @@ For image upload forms, implement the following erb form on frontend view;
 
 For image display, implement the following erb tag on frontend view;
 
-``èrb
+```erb
 # app/views/micropost/_feed.html.erb
 
 <% @feeds.each do |p| %>
