@@ -276,3 +276,35 @@ At the bottom of
 <%= pagy_bulma_nav(@pagy_a).html_safe %>
 ``` 
 
+# 4. Useful Heroku administrative commands
+
+```sh
+$ git push heroku heroku:master
+```
+
+Reset remote heroku db
+```sh
+$ heroku pg:reset
+$ heroku run rails db:reset
+```
+
+Migrate remote heroku db
+```sh
+$ heroku run rails db:migrate
+```
+
+Seed remote heroku rb
+```sh
+$ heroku run rails db:seed
+```
+
+To access Heroku rails console
+```sh
+$ heroku run erb
+```
+
+To check environment variables while in heroku rails console
+```sh
+ENV.keys
+ENV.size
+```
