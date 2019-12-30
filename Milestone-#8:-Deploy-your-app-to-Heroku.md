@@ -33,29 +33,106 @@ To ensure API keys and secrete are not exposed openly when code base is publicly
 
 ![](https://github.com/geraldgsh/societalbook/blob/development/doc/CL_credentials.jpg?raw=true)
 
-Create cloudinary.yml on your ‘config’ folder
+Create cloudinary.yml on your ‘config’ folder config variables from below. The app will use YAML file to obtain variable values from Heroku's config vars.  
 
 ```ruby
 # config/cloudinary.yml
 
 ---
 development:
-  cloud_name: hjheixx60
+  cloud_name: cloud_name
   api_key: <%= ENV["CL_ID"] %>
   api_secret: <%= ENV["CL_KEY"] %>
   enhance_image_tag: true
   static_file_support: false
 production:
-  cloud_name: hjheixx60
+  cloud_name: cloud_name
   api_key: <%= ENV["CL_ID"] %>
   api_secret: <%= ENV["CL_KEY"] %>
   enhance_image_tag: true
   static_file_support: true
 test:
-  cloud_name: hjheixx60
+  cloud_name: cloud_name
   api_key: <%= ENV["CL_ID"] %>
   api_secret: <%= ENV["CL_KEY"] %>
   enhance_image_tag: true
   static_file_support: false
+```
 
+Create an initiaizer cloudinary.rb as below;
+
+```ruby
+Cloudinary.config do |config|
+  config.cloud_name = 'cloud_name'
+  config.api_key = ENV["CL_ID"]
+  config.api_secret = ENV["CL_KEY"]
+  config.secure = true
+  config.cdn_subdomain = true
+end
+```
+
+Assume you've created image upload feature by following steps in [learn enough tutorial](https://www.learnenough.com/ruby-on-rails-4th-edition-tutorial/user_microposts#sec-micropost_images), setup uploader for cloudinary as below;
+
+```ruby
+# app/uploader/picture.rb
+
+class PictureUploader < CarrierWave::Uploader::Base
+  include CarrierWave::MiniMagick
+  include Cloudinary::CarrierWave
+  
+  # Specify dimensions for images to resize to for appropriate display fit
+  version :standard do
+    process :resize_to_fill => [400, 400, :north]          
+  end
+
+  # Cloudinary will be utilized in production (Heroku) while local psql stored us utilized in development and testing environment.
+  if Rails.env.production?
+    include Cloudinary::CarrierWave
+    CarrierWave.configure do |config|
+      config.cache_storage = :file
+    end
+  else
+    storage :file
+  end
+
+  # Cloudinary public file path to upload and display pictures
+  def store_dir
+    "uploads/#{model.class.to_s.underscore}/#{mounted_as}/#{model.id}"
+  end
+  
+  # Only files with extension jpg jpeg, gif and png will be uploaded
+  def extension_whitelist
+    %w[jpg jpeg gif png]
+  end
+end
+```
+
+For image upload forms, implement the following erb form on frontend view;
+
+```erb
+# app/views/micropost/_form.html.erb
+
+<%= form_with(model: @post, local: true) do |form| %>
+.
+.
+<span class="picture">
+  <%= form.file_field :picture, accept: 'image/jpeg,image/gif,image/png' %>
+</span>
+.
+.
+<% end %>
+```
+
+For image display, implement the following erb tag on frontend view;
+
+``èrb
+# app/views/micropost/_feed.html.erb
+
+<% @feeds.each do |p| %>
+.
+.
+<%= image_tag p.picture.url if p.picture? %>
+.
+.
+<% end %>
 ```
