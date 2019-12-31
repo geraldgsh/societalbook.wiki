@@ -21,7 +21,7 @@ Login herokuapp page and click on the app as illustrated below;
 
 Navigate to "Resources".
 
-Find & select Heroku Postgres in search box as illustrated below;
+Find & select Heroku Cloudinary in search box as illustrated below;
 
 ![](https://github.com/geraldgsh/societalbook/blob/development/doc/cloudinary.jpg?raw=true)
 
