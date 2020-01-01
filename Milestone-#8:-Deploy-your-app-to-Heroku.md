@@ -152,7 +152,9 @@ For image display, emulate the following erb tag on front-end view;
 
 Now that you are done, push rails app to Heroku and test it. 
 
-# 2. To fully show off Societalbook, content is required. Hence, for convenience, a DB seed was created;
+# 2. Generate content
+
+To fully show off Societalbook, content is required. Hence, for convenience, a DB seed was created;
 
 ```ruby
 # db/seeds.db
