@@ -1,10 +1,20 @@
 Deploys should be made from the master branch. Deploy your app to Heroku as described in requirements and add a link to your Heroku app in the README file.
 
-Uploaded pictures are currently defaulted to be stored on PSQL local DB storage. Since Heroku do not host pictures on its cloud storage, an alternative cloud storage has chosen. Cloudinary is a cloud service that offers a solution to a web application’s entire image management pipeline. Easily upload images to the cloud. Cloudinary offers comprehensive APIs and administration capabilities and is easy to integrate with any web application, existing or new. Cloudinary provides URL and HTTP based APIs that can be easily integrated with any Web development framework. Hence, user will be upload picture over Societalbook app on Heroku as an intermediary to Cloudinary. While our rails app displays images hosted on Cloudinary via API exchange. Below are guides for setup. 
+So you've developed an impressive rails APP that showcases a gallery of images. Its time to unveil it on the worldwide web via Heroku. Image uploads in a local development environment are currently defaulted to local psql. In production environment (Heroku), a cloud storage service stores images.
+ 
+By popular choice, AWS S3 cloud service would be suitable to host your images. They offer a free plan, but to sign up it requires a credit/debit card. In my experience setting AWS up for image-handling was challenge. If one does not exercise extreme caution; API key and secret will get exposed on Github.  Unscrupulous bots are on the prowl for these credentials to exploit compute resources. Hence raking up a hefty bill.
+
+Since Heroku does not host pictures, Heroku's addon cloud service  Cloudinary does. It offers a solution to web application’s entire image management pipeline. Cloudinary offers comprehensive APIs and administration capabilities. It is easy to integrate with any web application, existing or new on Heroku. Cloudinary provides URL and HTTP based APIs. Which helps integrates with any Web development framework. As opposed to setting up a separate Cloudinary account. By the end of this article, users will upload pictures over your rails app on Heroku. On the back-end, images uploads to or deleted from Cloudinary. Your rails app displays images hosted on Cloudinary via API exchange. The best part is that Cloudinary will not ask for your credit card to sign up for 10GB free storage.
+
+**Author’s Assumptions**
+The following assumptions are being made:
+* You are using Heroku to host your rails app
+* Heroku CLI is installed on your machine
+* Your rails app have been pushed to Heroku.
 
 # 1. Cloudinary local and cloud setup
 
-Add carrierwave gem and cloudinary gem in your gemfile
+Edit your Gemfile, add the following line.
 
 ```ruby
 # ./gemfile
@@ -13,9 +23,8 @@ gem ‘carrierwave’
 gem ‘cloudinary’
 ```
 
-Run "run bundle install" to install nearly inserted gems
-
-Login herokuapp page and click on the app as illustrated below;
+Run "run bundle install" to install inserted gems.
+Login Herokuapp page and click on the app as illustrated below;
 
 ![Addon](https://github.com/geraldgsh/societalbook/blob/development/doc/addon.jpg?raw=true)
 
@@ -25,15 +34,19 @@ Find & select Heroku Cloudinary in search box as illustrated below;
 
 ![](https://github.com/geraldgsh/societalbook/blob/development/doc/cloudinary.jpg?raw=true)
 
-You'll be redirected to Cloudinary admin page. Copy credentials (i.e cloud name, API key, API secret, Environment Variable).
+Select "Start Plan" for free usage and click provision.
+
+![](https://github.com/geraldgsh/societalbook/blob/master/doc/select.JPG?raw=true)
+
+You are now redirected to the Cloudinary admin page. Notice generated credentials. Copy cloud name, API key, API secret & Environment Variable.
 
 ![](https://github.com/geraldgsh/societalbook/blob/development/doc/CL_admin.jpg?raw=true)
 
-To ensure API keys and secrete are not exposed openly while codebase is publicly hosted on github, we store them on Heroku's config variables. First, navigate to settings and click on config vars and input credentials (CL_ID, CL_key, Cloudinary_URL) as illustrated below;
+To hide API key and secret, while the resides in Github, we use config variables. First, navigate to settings and click on config vars. Input credentials (CL_ID, CL_key, Cloudinary_URL) as illustrated below; 
 
 ![](https://github.com/geraldgsh/societalbook/blob/development/doc/CL_credentials.jpg?raw=true)
 
-Create cloudinary.yml on your ‘config’ folder config variables from below. The app will use YAML file to obtain variable values from Heroku's config vars.  
+Create a cloudinary.yml file in your ‘config’ folder. Copy and paste the template into new file. Substitute Cloud_name for actual cloud name found in Cloudinary admin dashboard. This configuration specifies credentials as well as other attributes. 
 
 ```ruby
 # config/cloudinary.yml
@@ -59,7 +72,7 @@ test:
   static_file_support: false
 ```
 
-Create an initiaizer cloudinary.rb as below;
+Create an initializer cloudinary.rb as below. When rails server starts up, configuration below will take affect.
 
 ```ruby
 Cloudinary.config do |config|
@@ -71,7 +84,7 @@ Cloudinary.config do |config|
 end
 ```
 
-Assuming you've created image upload feature by following steps in [learn enough tutorial](https://www.learnenough.com/ruby-on-rails-4th-edition-tutorial/user_microposts#sec-micropost_images), setup uploader for cloudinary as below;
+Assuming you have built the image upload feature [learn enough tutorial](https://www.learnenough.com/ruby-on-rails-4th-edition-tutorial/user_microposts#sec-micropost_images). Setup uploader for Cloudinary as below;
 
 ```ruby
 # app/uploader/picture.rb
@@ -107,7 +120,7 @@ class PictureUploader < CarrierWave::Uploader::Base
 end
 ```
 
-For image upload forms, implement the following erb form on frontend view;
+For image upload forms, emulate the following erb form on front-end view;
 
 ```erb
 # app/views/micropost/_form.html.erb
@@ -123,7 +136,7 @@ For image upload forms, implement the following erb form on frontend view;
 <% end %>
 ```
 
-For image display, implement the following erb tag on frontend view;
+For image display, emulate the following erb tag on front-end view;
 
 ```erb
 # app/views/micropost/_feed.html.erb
@@ -136,6 +149,8 @@ For image display, implement the following erb tag on frontend view;
 .
 <% end %>
 ```
+
+Now that you are done, push rails app to Heroku and test it. 
 
 # 2. To fully show off Societalbook, content is required. Hence, for convenience, a DB seed was created;
 
