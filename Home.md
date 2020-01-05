@@ -12,7 +12,7 @@ References;
 
 [Friendship V1](https://smartfunnycool.com/friendships-in-activerecord/)
 
-[cloudinary](https://devcenter.heroku.com/articles/cloudinary)
+[Cloudinary](https://devcenter.heroku.com/articles/cloudinary)
 
 [Cloudinary Rails Setup](https://medium.com/binar-academy/carrierwave-and-cloudinary-for-uploading-images-in-rails-api-ecfee7c5b973)
 
