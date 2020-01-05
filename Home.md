@@ -1,4 +1,6 @@
-Welcome to the societalbook wiki!
+Welcome to the Societalbook wiki!
+
+
 
 An [Odin Project](https://www.theodinproject.com/courses/ruby-on-rails/lessons/final-project)/Microverse Facebook Clone project.
 
