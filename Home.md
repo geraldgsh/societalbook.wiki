@@ -1,6 +1,6 @@
 Welcome to the Societalbook wiki!
 
-
+![](https://github.com/geraldgsh/societalbook/blob/master/doc/societal.JPG?raw=true)
 
 An [Odin Project](https://www.theodinproject.com/courses/ruby-on-rails/lessons/final-project)/Microverse Facebook Clone project.
 
