@@ -237,15 +237,43 @@ $ heroku run rails db:seed
 
 # 3. Pagination with Pagy Bulma
 
-Since Societalbook have been seeded with too many content for one page to hold, pagination is required. For this we use pagy. Setup up are as follows;
+After completing the first built of our rails app application, I decided to take it out for a spin. Using Ruby commands that were initially tested on rails console, I built a seed file to populate the database. There were 2 reasons to seed the database. The first was to get an aesthetic feel of the app filled with data. The second was to see how would the app would scale visually with a huge amount of data.
 
-Add the pagy gem to your Gemfile
+After filling the database with 161 users, 60 blog post and 49 relationships, one of the pages span vertically to the height of Eiffel tower. You can imagine scrolling a page for a long time. So I went sourcing for a holistic solution to chunk views into a single page. I found Pagy.
 
-```sh
+Pagy is a recent pagination library for Ruby on Rails. It was developed with performance in mind, with the ease to set up on a new or existing Ruby on Rails application. Also because I used Bulma CSS framework and Pagy was developed to with it.
+With the exponential data growth in mind, Pagy is the cream of the crop with it comes to performance and lite resource usage. In comparison to other known pagination gems, Pagy leads the way.
+
+**Speed**
+
+![](https://hackernoon.com/photos/CSjHTjmBSwMMZZW21aGcmbMSADC3-w73332k1)
+
+**Memory Utilization**
+
+![](https://hackernoon.com/photos/CSjHTjmBSwMMZZW21aGcmbMSADC3-w559s32go)
+
+**Simplicity**
+
+![](https://hackernoon.com/photos/CSjHTjmBSwMMZZW21aGcmbMSADC3-l65n432uq)
+
+**Efficiency**
+
+![](https://hackernoon.com/photos/CSjHTjmBSwMMZZW21aGcmbMSADC3-jr5pk32l8)
+
+Each dot in the visualization above represents the resources that Pagy consumes for one full rendering. The other gems consume hundreds of times as much for the same rendering.
+
+In this tutorial, we will see how to build a custom pagination component with Rails for paginating large data-sets. We will build a paginated view of array and non-array data-sets.
+
+![](https://hackernoon.com/photos/CSjHTjmBSwMMZZW21aGcmbMSADC3-r55rr32ae)
+
+The only prerequisite is to ensure your Rails app is complete enough to view stored data-sets.
+Start by editing your Gemfile by adding the following line.
+
+```ruby
 gem 'pagy'
 ```
 
-Add the pagy.rb configuration file to your app:
+Rails offer standard spots to place initialization code (i.e /config/initializer). In the rare event that your application needs to run some code before Rails itself is loaded, add a new file called pagy.rb. In the configuration file add the following lines.
 
 ```ruby 
 # config/initializer/pagy.rb
@@ -255,7 +283,9 @@ require 'pagy/extras/array'
 
 ```
 
-Include the backend in ApplicationController in Rails:
+Extras don't define any new module or class, they just re-open the Pagy class and modules, adding the extra methods as they were part of the loaded pagy gem. This neatly separates the core code from the optional extras, still keeping its usage as simple as it were part of the core.
+
+"Pagy::Backend" provides a generic pagination method (pagy) that works with ActiveRecord out of the box. Include the method in ApplicationController so it's reflected on all other controllers.
 
 ```ruby
 # app/controllers/ApplicationController.rb
@@ -265,7 +295,7 @@ class ApplicationController < ActionController::Base
 end
 ```
 
-Include the frontend in some helper in ApplicationHelper:
+"Pagy::Frontend" module provides a few methods to deal with the navigation aspect of the pagination. Include this method in ApplicationHelper.
 
 ```ruby
 # app/helper/ApplicationHelper.rb
@@ -275,7 +305,33 @@ module ApplicationHelper
 end
 ```
 
-Use the pagy method for array and non array in some action within controllers as illustrated below;
+Identify which instance variable that handles the display of data-sets you wish to paginate. In my case, instance variables are as follows.
+
+```ruby
+# app/controllers/user_controllers.rb
+
+class UsersController < ApplicationController
+  def show
+    .
+    .
+    @friends = @user.friends
+  end
+
+  def index
+    .
+    .
+    @nofriends = User.all_except(current_user)
+  end
+.
+.
+  def friends
+    .
+    @friends = @user.friends
+  end
+end
+```
+
+Edit these instance variables with Pagy attributes as below.
 
 ```ruby
 # app/controllers/user_controllers.rb
@@ -299,7 +355,7 @@ class UsersController < ApplicationController
 end
 ```
 
-For the views nest the following for non-array object where erb tag ends;
+On the Frontend in ERB file, add the following render for navigation link at the end of the block you want to paginate.
 
 ```erb
 At the bottom of 
@@ -314,13 +370,24 @@ At the bottom of
 <%= pagy_bulma_nav(@pagy).html_safe %>
 ```
 
-For the views nest the following for array object where erb tag ends;
+There are instances when the code above does not paginate array output from an instance variable. Example below shows a rails console query that has square brackets denoting as an array.
+
+![](https://hackernoon.com/photos/CSjHTjmBSwMMZZW21aGcmbMSADC3-yd6329x)
+
+The example below shows a rails console query that is not an array. Evidently, it does not have square brackets
+
+![](https://hackernoon.com/photos/CSjHTjmBSwMMZZW21aGcmbMSADC3-vqzz32z9)
+
+In my case I need to paginate array out from "@nofriends = User.all_except(current_user), page: params[:page], items: 9". Thankfully Pagy has a render code for arrays.
+
 ```erb
 At the bottom of 
 # app/views/users/friends.html.erb
 
 <%= pagy_bulma_nav(@pagy_a).html_safe %>
 ``` 
+
+After completing the steps above, refresh your rails app and try it out. Pagy is not only limited to Bulma CSS framework, but it also supports bootstrap, semantics, etc. 
 
 # 4. Useful Heroku administrative commands
 
