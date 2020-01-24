@@ -5,7 +5,7 @@
 * Tweak DB configuration file (database.yml) to connect to a local postgresql db server.
 * Setup postgresql db server connection from Societal app.      
 
-```sh
+```ruby
 # config/database.yml
 
 default: &default
