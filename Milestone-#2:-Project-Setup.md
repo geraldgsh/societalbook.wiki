@@ -73,8 +73,17 @@ $ docker start <container ID>
 # Stop specific container
 $ docker stop <container>
 
-# Remote inactive containers
+# Remove inactive containers
 $ docker container prune -a
+
+# Remove containers
+$ docker rm <container ID>
+
+# Remove images
+$ docker rmi <image ID>
+
+# Delete volumes
+$ docker volume rm <volume ID>
 ```
 # Option #2: Setup postgresql on Ubuntu
 ```sh
