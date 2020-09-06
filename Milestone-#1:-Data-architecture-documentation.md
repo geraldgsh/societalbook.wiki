@@ -2,7 +2,7 @@ Before attempting taking on a project assignment with numerous moving parts, pla
 
 ![ERD](https://github.com/geraldgsh/societalbook/blob/development/doc/ERD.png?raw=true)
 
-Diagram was generated with [Lucid CHarts](https://www.lucidchart.com/pages/)
+Diagram was generated with [Lucid Charts](https://www.lucidchart.com/pages/)
 
 # Cardinality and ordinality
 Cardinality refers to the maximum number of times an instance in one entity can relate to instances of another entity. Ordinality, on the other hand, is the minimum number of times an instance in one entity can be associated with an instance in the related entity.
