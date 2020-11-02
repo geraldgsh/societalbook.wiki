@@ -58,9 +58,9 @@ $ su postgres
 psql (12.1 (Debian 12.1-1.pgdg100+1))
 Type "help" for help.
 
-postgres=# CREATE DATABASE societalbook_development
-postgres=# CREATE DATABASE societalbook_test
-postgres=# CREATE DATABASE societalbook_production
+postgres=# CREATE DATABASE societalbook_development;
+postgres=# CREATE DATABASE societalbook_test;
+postgres=# CREATE DATABASE societalbook_production;
 ```
 # Additional useful docker commands
 ## List containers with commands below;
